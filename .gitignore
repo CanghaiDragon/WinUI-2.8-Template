@@ -1,0 +1,53 @@
+# Visual Studio workspace and user-specific state
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build output and intermediate files
+[Bb]in/
+[Bb]uild/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+[Aa]ppPackages/
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.obj
+*.pch
+*.idb
+*.ipch
+*.tlog
+*.lastbuildstate
+*.recipe
+*.appxrecipe
+*.pri
+*.winmd
+*.appx
+*.appxbundle
+*.msix
+*.msixbundle
+
+# NuGet restore state and downloaded packages
+packages/
+.nuget/
+*.nuget.g.props
+*.nuget.g.targets
+*.nuget.dgspec.json
+project.assets.json
+project.nuget.cache
+*.assets.cache
+
+# IDE indexes, databases, and transient caches
+*.cache
+*.db
+*.db-shm
+*.db-wal
+*.opendb
+*.vsidx
+*.log
+*.tmp
+*.temp

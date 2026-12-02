@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration><ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration><ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64"><Configuration>Debug</Configuration><Platform>ARM64</Platform></ProjectConfiguration><ProjectConfiguration Include="Release|ARM64"><Configuration>Release</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup><WapProjPath Condition="'$(WapProjPath)'==''">$(MSBuildExtensionsPath)\Microsoft\DesktopBridge\</WapProjPath><PlatformTarget Condition="'$(Platform)'=='Win32'">x86</PlatformTarget><PlatformTarget Condition="'$(Platform)'=='ARM64'">ARM64</PlatformTarget><PlatformTarget Condition="'$(Platform)'=='x64'">x64</PlatformTarget></PropertyGroup>
+  <Import Project="$(WapProjPath)\Microsoft.DesktopBridge.props" />
+  <PropertyGroup><ProjectGuid>{6E3EFC54-339F-4A4F-8AB6-C918C2EB8C95}</ProjectGuid><TargetPlatformVersion>10.0.26100.0</TargetPlatformVersion><TargetPlatformMinVersion>10.0.18362.0</TargetPlatformMinVersion><DefaultLanguage>en-US</DefaultLanguage><EntryPointProjectUniqueName>WinUI28IslandLab.vcxproj</EntryPointProjectUniqueName><AppxPackageSigningEnabled>false</AppxPackageSigningEnabled><AppxBundle>Never</AppxBundle><AppxPackageDir>$(SolutionDir)AppPackages\</AppxPackageDir><WinUISDKReferences>false</WinUISDKReferences></PropertyGroup>
+  <ItemGroup><AppxManifest Include="Package.appxmanifest"><SubType>Designer</SubType></AppxManifest><Content Include="Assets\*.png" /></ItemGroup>
+  <ItemGroup><PackageReference Include="Microsoft.UI.Xaml" Version="2.8.7"><IncludeAssets>build</IncludeAssets></PackageReference></ItemGroup>
+  <ItemGroup><ProjectReference Include="WinUI28IslandLab.vcxproj"><Project>{5D352E48-8AAB-4E08-B16F-ED83DD704CBC}</Project><Name>WinUI28IslandLab</Name><ReferenceOutputAssembly>false</ReferenceOutputAssembly><SkipGetTargetFrameworkProperties>true</SkipGetTargetFrameworkProperties></ProjectReference></ItemGroup>
+  <Import Project="$(WapProjPath)\Microsoft.DesktopBridge.targets" />
+</Project>

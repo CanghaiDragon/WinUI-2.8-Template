@@ -13,7 +13,10 @@
   - **Legacy**：WinUI 2.8 `ControlsResourcesVersion::Version1`。
   - **Classic**：以 Version1 资源为基础，并加载 `Themes/Classic/Classic.xaml` 中提取自 Windows 10 SDK 14393 的早期 UWP 控件资源。
 - 提供 Button、TextBox、ComboBox、CheckBox、RadioButton、Slider、ToggleSwitch、ProgressBar 和 NavigationView 等控件示例。
-- 支持 MSIX Desktop Bridge Full Trust 打包；窗口使用标准 Win32 标题栏。
+- 支持 Per-Monitor V2 DPI 感知，并在 DPI 改变时同步调整 XAML Island。
+- 记忆窗口尺寸（DIP）及最大化状态。
+- 提供浅色/深色主题切换（立即应用并保存）和系统默认/中文/英文语言选项（重启生效）；均为通用演示设置。
+- 支持 MSIX Desktop Bridge Full Trust 打包；窗口使用 Win32 自绘标题栏，保留系统窗口缩放边框、最小化/最大化/关闭、悬停按下状态和 DPI 适配。
 
 ## 工具链与依赖
 
@@ -47,7 +50,7 @@
 - `WinUI28IslandLab.Package.wapproj`：MSIX/Desktop Bridge 打包工程。
 - `Package.appxmanifest`：Windows.Desktop、Full Trust 与框架依赖声明。
 - `Themes/Classic/`：独立 Classic 资源字典及来源/适配记录。
-- `Assets/`：打包所需图标。
+- `Assets/`：默认白色及高对比度浅色版黑色 Windows 标志图、Win32 多尺寸图标，以及 MSIX 磁贴资源；默认使用白色；高对比度浅色背景下切换为黑色；导航图标随应用主题反向切换（浅色主题用黑图标，深色主题用白图标）；页面底色和导航栏/标题栏采用分层且同步的主题色。
 
 ## Classic 资源来源与再分发
 
@@ -55,4 +58,4 @@ Classic 字典记录在 `Themes/Classic/SOURCE.md` 中，基于本机 Windows SD
 
 ## 状态与限制
 
-本仓库整理过程中未执行编译、打包、部署或启动。最低系统版本、所有架构的打包和部署，以及 Classic 模板在目标运行时中的视觉和交互表现，均需在对应环境中自行实机验证。
+用户此前已报告当前模板工程可成功生成。本次同步未执行编译、打包、部署或启动；新增 DPI、窗口状态、主题和语言行为，以及所有架构和目标系统仍需在相应环境中自行实机验证。

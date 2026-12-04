@@ -1,3 +1,5 @@
 #include "resource.h"
 
 IDR_CLASSIC_XAML RCDATA "Themes\\Classic\\Classic.xaml"
+IDI_APP_ICON ICON "Assets\\AppIcon.ico"
+IDI_APP_ICON_SPECIAL ICON "Assets\\AppIconSpecial.ico"

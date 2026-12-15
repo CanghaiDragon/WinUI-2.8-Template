@@ -559,6 +559,33 @@ namespace
         combo.SelectedIndex(0);
         left.Children().Append(combo);
 
+        AutoSuggestBox search;
+        search.Header(box_value(UiText(L"AutoSuggestBox", L"AutoSuggestBox")));
+        search.PlaceholderText(UiText(L"输入或选择建议", L"Type or choose a suggestion"));
+        search.QueryIcon(SymbolIcon(Symbol::Find));
+        search.Items().Append(box_value(UiText(L"示例建议一", L"Example suggestion one")));
+        search.Items().Append(box_value(UiText(L"示例建议二", L"Example suggestion two")));
+        search.Items().Append(box_value(UiText(L"示例建议三", L"Example suggestion three")));
+        left.Children().Append(search);
+
+        Button menuButton;
+        menuButton.Content(box_value(UiText(L"打开菜单", L"Open menu")));
+        MenuFlyout menu;
+        MenuFlyoutItem menuItem;
+        menuItem.Text(UiText(L"菜单选项", L"Menu option"));
+        menu.Items().Append(menuItem);
+        ToggleMenuFlyoutItem toggleMenuItem;
+        toggleMenuItem.Text(UiText(L"可切换选项", L"Toggle option"));
+        menu.Items().Append(toggleMenuItem);
+        menu.Items().Append(MenuFlyoutSeparator());
+        MenuFlyoutSubItem subMenu;
+        subMenu.Text(UiText(L"子菜单", L"Submenu"));
+        MenuFlyoutItem subMenuItem;
+        subMenuItem.Text(UiText(L"子菜单选项", L"Submenu option"));
+        subMenu.Items().Append(subMenuItem);
+        menu.Items().Append(subMenu);
+        menuButton.Flyout(menu);
+        left.Children().Append(menuButton);
         CheckBox check;
         check.Content(box_value(UiText(L"CheckBox",L"CheckBox")));
         left.Children().Append(check);

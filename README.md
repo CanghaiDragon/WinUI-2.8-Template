@@ -11,7 +11,7 @@
 - 同一套控件实例和布局支持三种启动风格，设置后重启生效：
   - **Modern**：WinUI 2.8 `ControlsResourcesVersion::Version2`（默认）。
   - **Legacy**：WinUI 2.8 `ControlsResourcesVersion::Version1`。
-  - **Classic**：以 Version1 资源为基础，并加载 `Themes/Classic/Classic.xaml` 中提取自 Windows 10 SDK 14393 的早期 UWP 控件资源。
+  - **Classic**：以 Version1 资源为基础，并加载 `Themes/Classic/Classic.xaml` 中提取自 Windows 10 SDK 14393 的早期 UWP 控件资源，另含 MenuFlyout 与 AutoSuggestBox 模板及浅色、深色和高对比度资源。
 - 提供 Button、TextBox、ComboBox、CheckBox、RadioButton、Slider、ToggleSwitch、ProgressBar 和 NavigationView 等控件示例。
 - 支持 Per-Monitor V2 DPI 感知，并在 DPI 改变时同步调整 XAML Island。
 - 记忆窗口尺寸（DIP）及最大化状态。

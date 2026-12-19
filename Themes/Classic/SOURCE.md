@@ -27,3 +27,5 @@ The source XAML carries Microsoft's copyright notice. The installed SDK license 
 - The extracted 14393 MenuFlyout and AutoSuggestBox templates have not been exercised against the current XAML runtime. In particular, verify the outer flyout surface radius and AutoSuggestBox keyboard, clear/search-button, suggestion-selection, and dismissal behavior on device.
 - In addition to the existing Classic-only zero corner-radius overrides, the only new non-template XAML resources are the Classic-only NavigationView aliases above.
 - System palette keys such as `SystemAccentColor` and the `SystemColor*` high-contrast values remain supplied by the XAML runtime and Windows theme.
+
+- The SDK 14393 ContentDialog template is included as the keyed ClassicContentDialogStyle for the lab preview. Its two legacy button hosts differ from current ContentDialog templates; test both buttons, dismissal, keyboard navigation, and focus on the target system. It does not contain a separate accent button style.

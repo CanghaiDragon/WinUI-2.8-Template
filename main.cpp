@@ -463,6 +463,19 @@ namespace
         dialog.CloseButtonText(UiText(L"确定", L"OK"));
         co_await dialog.ShowAsync();
     }
+    winrt::fire_and_forget ShowDialogPreviewAsync(Windows::UI::Xaml::XamlRoot xamlRoot)
+    {
+        ContentDialog dialog;
+        dialog.XamlRoot(xamlRoot);
+        dialog.Title(box_value(UiText(L"ContentDialog 预览", L"ContentDialog preview")));
+        dialog.Content(box_value(UiText(L"这是内容对话框示例。", L"This is a content dialog example.")));
+        dialog.PrimaryButtonText(UiText(L"确定", L"OK"));
+        dialog.SecondaryButtonText(UiText(L"取消", L"Cancel"));
+        if (g_savedStyle == AppStyle::Classic)
+            dialog.Style(unbox_value<Style>(g_application.Resources().Lookup(box_value(L"ClassicContentDialogStyle"))));
+        co_await dialog.ShowAsync();
+    }
+
     void BuildInterface()
     {
         muxc::NavigationView root;
@@ -545,6 +558,14 @@ namespace
         button.Content(box_value(UiText(L"Button",L"Button")));
         button.Click([weakRoot](auto const&, auto const&) { if (auto currentRoot = weakRoot.get()) ShowCenteredDialogAsync(currentRoot.XamlRoot(), L"WinUI 2.8", UiText(L"Button 点击事件正常。",L"Button click event works.")); });
         left.Children().Append(button);
+
+        Button dialogPreview;
+        dialogPreview.Content(box_value(UiText(L"显示 ContentDialog", L"Show ContentDialog")));
+        dialogPreview.Click([weakRoot](auto const&, auto const&)
+        {
+            if (auto currentRoot = weakRoot.get()) ShowDialogPreviewAsync(currentRoot.XamlRoot());
+        });
+        left.Children().Append(dialogPreview);
 
         TextBox textBox;
         textBox.Header(box_value(UiText(L"TextBox",L"TextBox")));
